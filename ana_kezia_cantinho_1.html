@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cantinho da Ana Kezia</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --v: #7C3AED; --vl: #EDE9FE; --vd: #4C1D95;
+  --p: #BE185D; --pl: #FCE7F3;
+  --y: #D97706; --yl: #FEF3C7;
+  --g: #059669; --gl: #D1FAE5;
+  --o: #EA580C; --ol: #FFF7ED;
+  --r: #DC2626; --rl: #FEE2E2;
+  --t: #1E1B2E; --tm: #6B7280;
+  --bg: #FAFAFA; --wh: #FFFFFF;
+  --bd: #E5E7EB;
+  --rad: 14px; --rads: 8px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Nunito', system-ui, sans-serif; background: var(--bg); color: var(--t); font-size: 16px; min-height: 100vh; }
+
+/* HEADER */
+.hdr { background: linear-gradient(135deg, #5B21B6 0%, #9D174D 100%); padding: 22px 16px 18px; text-align: center; }
+.hdr-star { font-size: 3rem; line-height: 1; }
+.hdr-name { font-size: 1.65rem; font-weight: 900; color: #fff; letter-spacing: -0.02em; margin-top: 4px; }
+.hdr-sub { font-size: 0.85rem; color: rgba(255,255,255,0.85); margin-top: 3px; font-weight: 700; }
+.hdr-cred { font-size: 0.72rem; color: rgba(255,255,255,0.65); margin-top: 6px; }
+
+/* TABS */
+.tabs-wrap { background: var(--wh); border-bottom: 2px solid var(--bd); position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 4px rgba(0,0,0,.07); }
+.tabs-scroll { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 2px; }
+.tabs-scroll::-webkit-scrollbar { display: none; }
+.tbtn { flex: 0 0 auto; padding: 11px 15px; border: none; background: none; font-family: 'Nunito', sans-serif; font-size: 0.8rem; font-weight: 800; color: var(--tm); cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent; transition: all .2s; }
+.tbtn:hover { color: var(--v); }
+.tbtn.active { color: var(--v); border-bottom-color: var(--v); }
+
+/* CONTENT */
+.tab-c { display: none; padding: 16px; max-width: 740px; margin: 0 auto; padding-bottom: 48px; }
+.tab-c.active { display: block; }
+
+/* TYPOGRAPHY */
+.sec-title { font-size: 1.2rem; font-weight: 900; color: var(--v); margin-bottom: 3px; }
+.sec-sub { font-size: 0.83rem; color: var(--tm); margin-bottom: 14px; line-height: 1.5; }
+
+/* CARDS */
+.card { background: var(--wh); border-radius: var(--rad); padding: 16px; margin-bottom: 12px; border: 1px solid var(--bd); }
+.card-vl { border-left: 4px solid var(--v); }
+.card-pk { border-left: 4px solid var(--p); }
+.card-yw { border-left: 4px solid var(--y); }
+.card-gn { border-left: 4px solid var(--g); }
+.card-or { border-left: 4px solid var(--o); }
+.card-rd { border-left: 4px solid var(--r); }
+
+/* BADGES */
+.badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 800; }
+.bvl { background: var(--vl); color: var(--vd); }
+.bgn { background: var(--gl); color: #064E3B; }
+.byw { background: var(--yl); color: #78350F; }
+.bor { background: var(--ol); color: #7C2D12; }
+.bpk { background: var(--pl); color: #831843; }
+.brd { background: var(--rl); color: #7F1D1D; }
+
+/* ALERT / INFO / TIP BOXES */
+.alert-box { background: var(--rl); border: 1.5px solid #FCA5A5; border-radius: var(--rads); padding: 12px 14px; margin-bottom: 12px; font-size: 0.85rem; color: #7F1D1D; font-weight: 600; line-height: 1.5; }
+.info-box { background: var(--vl); border-radius: var(--rads); padding: 12px 14px; margin-bottom: 12px; font-size: 0.85rem; color: var(--vd); font-weight: 600; line-height: 1.5; }
+.tip-box { background: var(--yl); border-radius: var(--rads); padding: 12px 14px; margin-bottom: 12px; font-size: 0.85rem; color: #78350F; font-weight: 600; line-height: 1.5; }
+.ok-box { background: var(--gl); border-radius: var(--rads); padding: 12px 14px; margin-bottom: 12px; font-size: 0.85rem; color: #064E3B; font-weight: 600; line-height: 1.5; }
+
+/* HOME */
+.hero-card { background: linear-gradient(135deg, var(--vl), var(--pl)); border-radius: var(--rad); padding: 22px 18px; text-align: center; margin-bottom: 14px; }
+.hero-star { font-size: 3.2rem; }
+.hero-hi { font-size: 1.3rem; font-weight: 900; color: var(--v); margin: 8px 0 6px; }
+.hero-desc { font-size: 0.9rem; line-height: 1.65; color: var(--t); }
+.priority-row { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--bd); }
+.priority-row:last-child { border-bottom: none; }
+.pnum { width: 28px; height: 28px; border-radius: 50%; background: var(--v); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 900; flex-shrink: 0; }
+.ptxt { font-size: 0.9rem; line-height: 1.55; }
+.ptxt strong { color: var(--v); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.mini-card { border-radius: 10px; padding: 12px; }
+.mini-card-title { font-size: 0.72rem; font-weight: 900; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .04em; }
+.mini-card-body { font-size: 0.85rem; line-height: 1.6; }
+.sos-step { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid rgba(124,58,237,.12); font-size: 0.88rem; }
+.sos-step:last-child { border-bottom: none; }
+.sos-num { width: 24px; height: 24px; border-radius: 50%; background: var(--v); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 900; flex-shrink: 0; }
+.reaction-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px; text-align: center; }
+.reaction-cell { border-radius: 10px; padding: 10px 6px; }
+.reaction-icon { font-size: 1.4rem; margin-bottom: 4px; }
+.reaction-label { font-size: 0.72rem; font-weight: 900; }
+.reaction-desc { font-size: 0.74rem; margin-top: 4px; line-height: 1.4; }
+
+/* CALENDAR */
+.week-progress { background: var(--wh); border-radius: var(--rad); padding: 14px 16px; margin-bottom: 12px; border: 1px solid var(--bd); }
+.prog-label { font-size: 0.85rem; font-weight: 800; margin-bottom: 6px; }
+.prog-bar { background: var(--bd); border-radius: 10px; height: 10px; overflow: hidden; }
+.prog-fill { height: 100%; background: linear-gradient(90deg, var(--v), var(--p)); border-radius: 10px; transition: width .5s ease; }
+.day-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 12px; }
+.day-tabs::-webkit-scrollbar { display: none; }
+.daybtn { flex: 0 0 auto; padding: 8px 15px; border-radius: 30px; border: 2px solid var(--bd); background: var(--wh); font-family: 'Nunito', sans-serif; font-size: 0.82rem; font-weight: 800; cursor: pointer; transition: all .2s; color: var(--t); }
+.daybtn.active { background: var(--v); color: #fff; border-color: var(--v); }
+.period-label { font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; color: var(--tm); margin: 14px 0 8px; }
+.act-check { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; background: var(--wh); border-radius: var(--rads); border: 1.5px solid var(--bd); margin-bottom: 7px; cursor: pointer; transition: all .2s; }
+.act-check:hover { border-color: var(--v); }
+.act-check.done { background: var(--gl); border-color: var(--g); }
+.act-check input[type="checkbox"] { accent-color: var(--v); width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; cursor: pointer; }
+.act-icon { font-size: 1.2rem; line-height: 1; }
+.act-name { font-size: 0.9rem; font-weight: 800; }
+.act-desc { font-size: 0.78rem; color: var(--tm); margin-top: 2px; line-height: 1.45; }
+.act-check.done .act-name { text-decoration: line-through; color: var(--tm); }
+.reset-btn { display: block; margin: 16px auto 0; padding: 8px 22px; background: none; border: 2px solid var(--bd); border-radius: 20px; font-family: 'Nunito', sans-serif; font-size: 0.82rem; font-weight: 800; color: var(--tm); cursor: pointer; transition: all .2s; }
+.reset-btn:hover { border-color: var(--r); color: var(--r); }
+
+/* ACTIVITIES */
+.act-card { background: var(--wh); border-radius: var(--rad); padding: 18px; margin-bottom: 14px; border: 1px solid var(--bd); }
+.act-hdr { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.act-ico-wrap { font-size: 1.8rem; width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.act-card-title { font-size: 1rem; font-weight: 900; }
+.act-card-obj { font-size: 0.8rem; color: var(--tm); margin-top: 2px; font-style: italic; line-height: 1.4; }
+.steps-list { list-style: none; counter-reset: steps; margin: 10px 0; }
+.steps-list li { counter-increment: steps; display: flex; gap: 10px; margin-bottom: 8px; font-size: 0.88rem; line-height: 1.55; }
+.steps-list li::before { content: counter(steps); min-width: 22px; height: 22px; border-radius: 50%; background: var(--v); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 900; flex-shrink: 0; margin-top: 2px; }
+.evo-box { background: var(--gl); border-radius: var(--rads); padding: 10px 12px; margin-top: 10px; }
+.evo-title { font-size: 0.73rem; font-weight: 900; color: #064E3B; margin-bottom: 5px; text-transform: uppercase; letter-spacing: .04em; }
+.evo-box ul { list-style: none; }
+.evo-box ul li { font-size: 0.83rem; color: #065F46; padding: 2px 0; }
+.evo-box ul li::before { content: "\ 2713\ 20"; font-weight: 900; }
+.safety { background: var(--rl); border-radius: var(--rads); padding: 10px 12px; margin-top: 10px; font-size: 0.83rem; color: #7F1D1D; font-weight: 700; line-height: 1.5; }
+
+/* CARDAPIO */
+.meal-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 12px; }
+.meal-tabs::-webkit-scrollbar { display: none; }
+.mdbtn { flex: 0 0 auto; padding: 7px 14px; border-radius: 20px; border: 2px solid var(--bd); background: var(--wh); font-family: 'Nunito', sans-serif; font-size: 0.78rem; font-weight: 800; cursor: pointer; transition: all .2s; color: var(--t); }
+.mdbtn.active { background: var(--p); color: #fff; border-color: var(--p); }
+.meal-slot { background: var(--wh); border-radius: var(--rads); padding: 12px 14px; margin-bottom: 8px; border: 1px solid var(--bd); }
+.meal-slot-name { font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: .05em; color: var(--tm); margin-bottom: 4px; }
+.meal-slot-desc { font-size: 0.9rem; font-weight: 700; line-height: 1.5; }
+.meal-tip { font-size: 0.78rem; color: var(--p); margin-top: 4px; font-weight: 700; }
+
+/* FREEZER */
+.fz-card { background: var(--wh); border-radius: var(--rad); padding: 16px; margin-bottom: 12px; border: 1px solid var(--bd); }
+.fz-hdr { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.fz-emoji { font-size: 2rem; }
+.fz-name { font-size: 1rem; font-weight: 900; }
+.fz-status { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 900; margin-bottom: 10px; }
+.fz-ok { background: var(--gl); color: #064E3B; }
+.fz-warn { background: var(--yl); color: #78350F; }
+.fz-no { background: var(--rl); color: #7F1D1D; }
+.fz-grid { display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; font-size: 0.85rem; margin-top: 8px; align-items: start; }
+.fz-lbl { font-weight: 900; color: var(--tm); white-space: nowrap; font-size: 0.82rem; }
+.fz-val { line-height: 1.5; }
+.fz-tip { background: var(--vl); border-radius: var(--rads); padding: 10px 12px; margin-top: 10px; font-size: 0.82rem; color: var(--vd); font-weight: 700; line-height: 1.5; }
+.fz-tip::before { content: "Dica: "; }
+.fz-no-tip { background: #FFF3CD; border-radius: var(--rads); padding: 10px 12px; margin-top: 10px; font-size: 0.82rem; color: #664D03; font-weight: 700; line-height: 1.5; }
+.domingo-card { background: linear-gradient(135deg, #EDE9FE, #FCE7F3); border-radius: var(--rad); padding: 18px; margin-bottom: 14px; border: 1px solid #DDD6FE; }
+.dom-step { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(124,58,237,.15); }
+.dom-step:last-child { border-bottom: none; }
+.dom-time { font-size: 0.72rem; font-weight: 900; color: var(--v); min-width: 55px; line-height: 1.6; }
+.dom-txt { font-size: 0.88rem; line-height: 1.55; }
+.dom-txt strong { color: var(--v); }
+.fz-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 14px; flex-wrap: wrap; }
+.fztbtn { padding: 6px 12px; border-radius: 20px; border: 2px solid var(--bd); background: var(--wh); font-family: 'Nunito', sans-serif; font-size: 0.75rem; font-weight: 800; cursor: pointer; transition: all .2s; color: var(--t); }
+.fztbtn.active { background: var(--v); color: #fff; border-color: var(--v); }
+.fz-section { display: none; }
+.fz-section.active { display: block; }
+
+/* SHOPPING */
+.shop-ctrl { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.shop-btn { padding: 8px 18px; border-radius: 20px; border: 2px solid var(--bd); background: var(--wh); font-family: 'Nunito', sans-serif; font-size: 0.8rem; font-weight: 800; cursor: pointer; transition: all .2s; color: var(--t); }
+.shop-btn-pri { background: var(--v); color: #fff; border-color: var(--v); }
+.shop-btn:hover { opacity: .85; }
+.shop-cat { font-size: 0.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; color: var(--v); margin: 18px 0 8px; display: flex; align-items: center; gap: 8px; }
+.shop-cat::after { content: ''; flex: 1; height: 1px; background: var(--vl); }
+.shop-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: var(--wh); border-radius: var(--rads); margin-bottom: 6px; border: 1.5px solid var(--bd); cursor: pointer; transition: all .2s; }
+.shop-item:hover { border-color: var(--v); }
+.shop-item.got { background: var(--gl); border-color: var(--g); }
+.shop-item input[type="checkbox"] { accent-color: var(--g); width: 16px; height: 16px; flex-shrink: 0; cursor: pointer; }
+.shop-item-name { font-size: 0.88rem; font-weight: 700; flex: 1; }
+.shop-item.got .shop-item-name { text-decoration: line-through; color: var(--tm); }
+.shop-item-note { font-size: 0.73rem; color: var(--tm); text-align: right; }
+.shop-item.got .shop-item-note { color: var(--g); }
+
+/* DIARY */
+.diary-form { background: var(--wh); border-radius: var(--rad); padding: 18px; border: 1px solid var(--bd); margin-bottom: 16px; }
+.flabel { display: block; font-size: 0.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: .04em; color: var(--tm); margin: 14px 0 5px; }
+.flabel:first-child { margin-top: 0; }
+.finput, .fselect, .ftextarea { width: 100%; padding: 10px 12px; border: 1.5px solid var(--bd); border-radius: var(--rads); font-family: 'Nunito', sans-serif; font-size: 0.9rem; color: var(--t); outline: none; transition: border-color .2s; }
+.finput:focus, .fselect:focus, .ftextarea:focus { border-color: var(--v); }
+.ftextarea { resize: vertical; min-height: 70px; }
+.pill-group { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 5px; }
+.pill { padding: 5px 12px; border-radius: 20px; border: 2px solid var(--bd); font-size: 0.8rem; font-weight: 800; cursor: pointer; background: var(--wh); font-family: 'Nunito', sans-serif; transition: all .2s; color: var(--t); }
+.pill.sel { background: var(--v); color: #fff; border-color: var(--v); }
+.save-btn { display: block; width: 100%; margin-top: 16px; padding: 13px; background: linear-gradient(135deg, #5B21B6, #9D174D); color: #fff; border: none; border-radius: var(--rads); font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 900; cursor: pointer; transition: opacity .2s; }
+.save-btn:hover { opacity: .9; }
+.diary-entry { background: var(--wh); border-radius: var(--rads); padding: 12px 14px; margin-bottom: 8px; border: 1px solid var(--bd); position: relative; }
+.de-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.de-date { font-size: 0.78rem; font-weight: 900; color: var(--v); }
+.de-meal { font-size: 0.78rem; color: var(--tm); }
+.de-food { font-size: 0.92rem; font-weight: 800; margin-bottom: 5px; }
+.de-happened { display: flex; gap: 5px; flex-wrap: wrap; }
+.de-obs { font-size: 0.82rem; color: var(--tm); margin-top: 5px; font-style: italic; }
+.de-del { position: absolute; top: 10px; right: 12px; background: none; border: none; font-size: 0.9rem; cursor: pointer; opacity: .5; transition: opacity .2s; }
+.de-del:hover { opacity: 1; }
+.empty-diary { text-align: center; padding: 30px 16px; color: var(--tm); font-size: 0.9rem; }
+.empty-diary .emoji { font-size: 2.5rem; margin-bottom: 10px; }
+
+@media (min-width: 580px) {
+  .two-col-desk { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+}
+@media print {
+  .hdr, .tabs-wrap, .tab-c:not(#tc-compras) { display: none !important; }
+  #tc-compras { display: block !important; padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-star">⭐</div>
+  <div class="hdr-name">Cantinho da Ana Kézia</div>
+  <div class="hdr-sub">Material de terapia alimentar — Fase 2</div>
+  <div class="hdr-cred">Mylena Cristina &bull; Nutricionista Materno-Infantil &bull; CRN-11 17328/P</div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs-scroll">
+    <button class="tbtn active" data-tab="inicio">🏠 Início</button>
+    <button class="tbtn" data-tab="calendario">📅 Semana</button>
+    <button class="tbtn" data-tab="atividades">🎯 Atividades</button>
+    <button class="tbtn" data-tab="cardapio">🍽️ Cardápio</button>
+    <button class="tbtn" data-tab="freezer">❄️ Freezer</button>
+    <button class="tbtn" data-tab="compras">🛒 Compras</button>
+    <button class="tbtn" data-tab="diario">📓 Diário</button>
+  </div>
+</div>
+
+<!-- ========= INÍCIO ========= -->
+<div class="tab-c active" id="tc-inicio">
+  <div class="hero-card">
+    <div class="hero-star">⭐</div>
+    <div class="hero-hi">Olá, família da Ana Kézia!</div>
+    <div class="hero-desc">Ana Kézia chegou antes da hora, mas está chegando com tudo. Este cantinho foi feito para ajudar vocês no dia a dia com atividades, dicas, cardápio e guia do freezer. Com calma e constância, cada pequeníssimo passo conta.</div>
+  </div>
+
+  <div class="card card-vl">
+    <div class="sec-title">⭐ As 5 prioridades desta fase</div>
+    <div class="sec-sub">Comece por aqui. O resto vem depois.</div>
+    <div class="priority-row">
+      <div class="pnum">1</div>
+      <div class="ptxt"><strong>Apoio dos pés, sempre.</strong> Caixinha ou banquinho firme embaixo dos pés. Pés no ar deixam o corpo instável e dificultam a deglutição.</div>
+    </div>
+    <div class="priority-row">
+      <div class="pnum">2</div>
+      <div class="ptxt"><strong>Explorar sem cobrança.</strong> Enquanto ela tocar, cheirar ou brincar com o alimento, não peça para comer. Exploração faz parte de comer.</div>
+    </div>
+    <div class="priority-row">
+      <div class="pnum">3</div>
+      <div class="ptxt"><strong>Cada um no seu papel.</strong> Vocês decidem o que, quando e onde. Ana Kézia decide se come e quanto.</div>
+    </div>
+    <div class="priority-row">
+      <div class="pnum">4</div>
+      <div class="ptxt"><strong>Não oferecer batido logo após recusa.</strong> Esperar alguns minutos antes. Senão ela aprende que basta recusar para voltar ao mais fácil.</div>
+    </div>
+    <div class="priority-row">
+      <div class="pnum">5</div>
+      <div class="ptxt"><strong>Porção pequena (2 col. de sopa).</strong> Prato cheio assusta. Se ela quiser mais, ofereça. A quantidade não é parâmetro de sucesso agora.</div>
+    </div>
+  </div>
+
+  <div class="card card-gn">
+    <div class="sec-title">📋 Quem faz o quê?</div>
+    <div class="two-col" style="margin-top:10px;">
+      <div class="mini-card" style="background:var(--vl);">
+        <div class="mini-card-title" style="color:var(--vd);">Cabe a vocês</div>
+        <div class="mini-card-body">O que oferecer<br>Quando (horário)<br>Onde (mesa)</div>
+      </div>
+      <div class="mini-card" style="background:var(--pl);">
+        <div class="mini-card-title" style="color:#831843;">Cabe à Ana</div>
+        <div class="mini-card-body">Se vai comer<br>Quanto vai comer<br>O ritmo dela</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-pk">
+    <div class="sec-title">🔄 O que fazer depois da refeição</div>
+    <div class="reaction-grid" style="margin-top:10px;">
+      <div class="reaction-cell" style="background:var(--gl);">
+        <div class="reaction-icon">😊</div>
+        <div class="reaction-label" style="color:#064E3B;">Comeu bem</div>
+        <div class="reaction-desc" style="color:#065F46;">Próxima refeição no horário normal</div>
+      </div>
+      <div class="reaction-cell" style="background:var(--yl);">
+        <div class="reaction-icon">😐</div>
+        <div class="reaction-label" style="color:#78350F;">Comeu pouco</div>
+        <div class="reaction-desc" style="color:#78350F;">Oferecer 30 min antes do próximo horário</div>
+      </div>
+      <div class="reaction-cell" style="background:var(--rl);">
+        <div class="reaction-icon">🙁</div>
+        <div class="reaction-label" style="color:#7F1D1D;">Recusou</div>
+        <div class="reaction-desc" style="color:#7F1D1D;">Esperar 1 hora e oferecer de novo</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-yw">
+    <div class="sec-title">📈 Sinais reais de evolução</div>
+    <div style="margin-top:8px;">
+      <div style="font-size:.88rem;padding:7px 0;border-bottom:1px solid var(--bd);">✅ Fica mais tranquila com o alimento perto</div>
+      <div style="font-size:.88rem;padding:7px 0;border-bottom:1px solid var(--bd);">✅ Toca, cheira ou leva à boca com mais facilidade</div>
+      <div style="font-size:.88rem;padding:7px 0;border-bottom:1px solid var(--bd);">✅ Aceita temperaturas novas sem resistir</div>
+      <div style="font-size:.88rem;padding:7px 0;border-bottom:1px solid var(--bd);">✅ Recusa "conversando" (gestos, sons) em vez de chorar</div>
+      <div style="font-size:.88rem;padding:7px 0;">✅ Reduz o uso da seringa em mais momentos</div>
+    </div>
+    <div class="tip-box" style="margin-top:12px;margin-bottom:0;">Quantidade ingerida <strong>não é parâmetro de sucesso</strong> nesta fase. Registre no Diário: tocou, cheirou, lambeu, mordeu. Cada um desses é uma conquista real.</div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#EDE9FE,#FCE7F3);border-radius:var(--rad);padding:18px;text-align:center;margin-top:4px;">
+    <div style="font-size:1.5rem;">💜</div>
+    <div style="font-size:.92rem;line-height:1.7;margin-top:8px;color:var(--t);">Dificuldade alimentar não é falta de esforço de vocês. É uma habilidade que está sendo construída, passo a passo. Ana Kézia já evoluiu muito e cada pequeno avanço conta. Confiar no processo é parte do tratamento.</div>
+    <div style="margin-top:12px;font-size:.77rem;color:var(--tm);font-style:italic;">Dúvidas? Fale com a Mylena antes de mudar qualquer conduta.</div>
+  </div>
+</div>
+
+<!-- ========= CALENDÁRIO ========= -->
+<div class="tab-c" id="tc-calendario">
+  <div class="sec-title">📅 Calendário da semana</div>
+  <div class="sec-sub">Marque as atividades feitas. O progresso salva automaticamente.</div>
+  <div class="week-progress">
+    <div class="prog-label">Progresso desta semana: <span id="prog-text">0 / 0</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+  <div class="day-tabs" id="day-tabs"></div>
+  <div id="day-activities"></div>
+  <button class="reset-btn" onclick="resetWeek()">🔄 Iniciar nova semana (apaga marcações)</button>
+</div>
+
+<!-- ========= ATIVIDADES ========= -->
+<div class="tab-c" id="tc-atividades">
+  <div class="sec-title">🎯 Como fazer cada atividade</div>
+  <div class="sec-sub">Todas feitas em casa, de forma lúdica, sem forçar ingestão.</div>
+
+  <div class="act-card">
+    <div class="act-hdr">
+      <div class="act-ico-wrap" style="background:var(--vl);">💆</div>
+      <div>
+        <div class="act-card-title">Dessensibilização sensorial oral</div>
+        <div class="act-card-obj">Reduzir a hipersensibilidade e preparar a boca para comer</div>
+        <span class="badge bvl" style="margin-top:5px;">Diário (massagem) + 3 a 5x por semana (exploração)</span>
+      </div>
+    </div>
+    <ol class="steps-list">
+      <li>Antes das refeições, com o dedo limpo ou dedeira de silicone, faça massagem leve e suave em bochechas e lábios por 1 a 2 minutos. Movimentos circulares, sem pressa.</li>
+      <li>Ofereça mordedores de texturas diferentes para ela levar à boca livremente. Não guie a mão dela.</li>
+      <li>Colher no freezer por 5 minutos antes da refeição. O frio dá estímulo sensorial agradável e prepara a boca.</li>
+      <li>Ofereça melão ou fruta ligeiramente gelada como exploração sensorial antes dos outros alimentos.</li>
+    </ol>
+    <div class="evo-box">
+      <div class="evo-title">Sinais de evolução</div>
+      <ul>
+        <li>Reflexo de engasgo ao toque diminuindo</li>
+        <li>Aceita temperaturas diferentes sem resistência</li>
+        <li>Mantém alimento na boca por mais tempo</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act-card">
+    <div class="act-hdr">
+      <div class="act-ico-wrap" style="background:var(--yl);">🎨</div>
+      <div>
+        <div class="act-card-title">Brincar com a comida</div>
+        <div class="act-card-obj">Aumentar a tolerância à presença do alimento e criar vínculo positivo</div>
+        <span class="badge byw" style="margin-top:5px;">Diário (breve, nas refeições)</span>
+      </div>
+    </div>
+    <ol class="steps-list">
+      <li>Monte "carinhas" ou "bichinhos" no prato com fruta amassada, feijão e arroz. Deixe ela destruir com a colher.</li>
+      <li>Brinque de "cozinhar" juntos: amassar banana com garfo, misturar açaí com banana na tigela. Sem precisar comer.</li>
+      <li>Pintura com banana amassada ou açaí em folha de papel. Não precisa ser comida, só exploração.</li>
+      <li>Coloque sempre a mesma musiquinha antes de sentar. Previsibilidade reduz a ansiedade na hora de comer.</li>
+    </ol>
+    <div class="evo-box">
+      <div class="evo-title">Sinais de evolução</div>
+      <ul>
+        <li>Permite o alimento à frente sem chorar</li>
+        <li>Observa, toca, explora espontaneamente</li>
+        <li>Leva à boca por conta própria, mesmo sem engolir</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act-card">
+    <div class="act-hdr">
+      <div class="act-ico-wrap" style="background:var(--ol);">🥣</div>
+      <div>
+        <div class="act-card-title">Evolução de texturas</div>
+        <div class="act-card-obj">Sair do pastoso homogêneo de forma segura e gradual</div>
+        <span class="badge bor" style="margin-top:5px;">Diário (consistência atual) + variações 2 a 3x por semana</span>
+      </div>
+    </div>
+    <ol class="steps-list">
+      <li>Manter consistência pastosa diariamente como base segura.</li>
+      <li>2 a 3 vezes por semana, oferecer versão levemente mais espessa ou com pequenos grumos do alimento já aceito.</li>
+      <li>Amassar a fruta com garfo junto com ela, deixando grumos pequeníssimos. Ela conhece a textura antes de provar.</li>
+      <li>Biscoito Animado Zoo ou biscoito de arroz em pedaço grande para explorar com a mão e a boca. Não precisa comer, só tocar e morder.</li>
+    </ol>
+    <div class="safety">⚠️ Evitar alimentos duros, crocantes ou que se fragmentam (pipoca, torrada) até a fonoaudióloga liberar. Priorizar o que se dissolve na boca.</div>
+    <div class="evo-box" style="margin-top:10px;">
+      <div class="evo-title">Sinais de evolução</div>
+      <ul>
+        <li>Menos engasgos, melhor controle na boca</li>
+        <li>Mastigação exploratória: língua se move para os lados</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act-card">
+    <div class="act-hdr">
+      <div class="act-ico-wrap" style="background:var(--gl);">💨</div>
+      <div>
+        <div class="act-card-title">Habilidades motoras orais</div>
+        <div class="act-card-obj">Melhorar a coordenação sugar-engolir-respirar e preparar a mastigação</div>
+        <span class="badge bgn" style="margin-top:5px;">2 a 3 vezes por semana</span>
+      </div>
+    </div>
+    <ol class="steps-list">
+      <li><strong>Bolhas de sabão:</strong> soprar bolhas juntos. Torna tudo divertido e treina a coordenação oral.</li>
+      <li><strong>Apagar velinha:</strong> com supervisão e velinha pertinho. Soprar e apagar é uma vitória enorme!</li>
+      <li><strong>Mordedor frio:</strong> freezer por 10 minutos. O frio estimula a mordida e reduz hipersensibilidade.</li>
+      <li><strong>Canudinho mais grosso:</strong> vitamina de fruta com canudo de diâmetro maior, conforme orientação da fono.</li>
+    </ol>
+    <div class="evo-box">
+      <div class="evo-title">Sinais de evolução</div>
+      <ul>
+        <li>Sopra com mais força e controle</li>
+        <li>Usa o mordedor com mais facilidade e por mais tempo</li>
+        <li>Menos engasgo com líquidos espessados</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="act-card">
+    <div class="act-hdr">
+      <div class="act-ico-wrap" style="background:var(--pl);">🙌</div>
+      <div>
+        <div class="act-card-title">Autonomia e controle</div>
+        <div class="act-card-obj">Deixar a criança conduzir, construindo confiança e protagonismo</div>
+        <span class="badge bpk" style="margin-top:5px;">Diário, em todas as refeições</span>
+      </div>
+    </div>
+    <ol class="steps-list">
+      <li>Comer o mesmo alimento que ela na mesa, na frente dela. Ela imita quando se sente segura.</li>
+      <li>Oferecer a colher ou garfo pequeno para ela segurar. Não precisa levar à boca, só segurar já é ótimo.</li>
+      <li>Permitir a bagunça. Comida no chão, na roupa, na cara faz parte de aprender a comer.</li>
+      <li>Elogiar o processo, não o resultado: "Que legal que você cheirou!", "Você tocou o feijão!"</li>
+      <li>Deixar que ela mostre o que quer. Se apontar, ofereça. Se afastar, respeite. Ela está se comunicando.</li>
+    </ol>
+    <div class="evo-box">
+      <div class="evo-title">Sinais de evolução</div>
+      <ul>
+        <li>Tenta levar alimento à boca sozinha</li>
+        <li>Demonstra preferências (aponta, pede)</li>
+        <li>Recusa com gestos ou sons em vez de chorar</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#EDE9FE,#FCE7F3);border-radius:var(--rad);padding:18px;margin-top:4px;">
+    <div class="sec-title" style="font-size:1rem;margin-bottom:6px;">⭐ Hierarquia de passos para comer (SOS)</div>
+    <div class="sec-sub">Cada passo é uma vitória, mesmo sem engolir</div>
+    <div class="sos-step"><div class="sos-num">1</div>Tolera o alimento na mesa ou no prato</div>
+    <div class="sos-step"><div class="sos-num">2</div>Olha e interage (mexe, brinca)</div>
+    <div class="sos-step"><div class="sos-num">3</div>Cheira</div>
+    <div class="sos-step"><div class="sos-num">4</div>Toca (mão, depois lábios)</div>
+    <div class="sos-step"><div class="sos-num">5</div>Leva à boca ou lambe</div>
+    <div class="sos-step"><div class="sos-num">6</div>Morde e cospe (pode cuspir, tudo bem!)</div>
+    <div class="sos-step"><div class="sos-num">7</div>Mastiga</div>
+    <div class="sos-step"><div class="sos-num">8</div>Engole</div>
+  </div>
+</div>
+
+<!-- ========= CARDÁPIO ========= -->
+<div class="tab-c" id="tc-cardapio">
+  <div class="sec-title">🍽️ Cardápio da semana</div>
+  <div class="sec-sub">Sugestões baseadas nos alimentos aceitos pela Ana Kézia. Adapte conforme a aceitação do dia.</div>
+  <div class="tip-box">Regra do prato: 1 alimento favorito + 1 que aceita às vezes + 1 alimento novo ao lado (só para ver). Porção: 2 col. de sopa de cada.</div>
+  <div class="meal-tabs" id="meal-tabs"></div>
+  <div id="meal-content"></div>
+</div>
+
+<!-- ========= FREEZER ========= -->
+<div class="tab-c" id="tc-freezer">
+  <div class="sec-title">❄️ Guia do freezer</div>
+  <div class="sec-sub">Congelar é seguro, prático e preserva os nutrientes. Veja como fazer direito.</div>
+
+  <div class="ok-box">✅ <strong>O congelamento é seguro!</strong> Quando feito corretamente, o freezer preserva mais de 90% dos nutrientes (minerais, proteínas e a maioria das vitaminas). É muito melhor do que deixar o alimento na geladeira por vários dias. O segredo está na temperatura constante, na porção certa e na embalagem fechada.</div>
+
+  <div class="info-box">💡 <strong>Etiquete sempre:</strong> nome do alimento + data de preparo + validade no freezer. Use fita crepe e caneta permanente, ou etiquetas coloridas. Uma cor por tipo de alimento facilita na correria do dia a dia.</div>
+
+  <div class="fz-tabs" id="fz-tabs"></div>
+  <div id="fz-content"></div>
+</div>
+
+<!-- ========= COMPRAS ========= -->
+<div class="tab-c" id="tc-compras">
+  <div class="sec-title">🛒 Lista de compras</div>
+  <div class="sec-sub">Marque o que já tem em casa. Clique em "Imprimir" para levar ao mercado.</div>
+  <div class="shop-ctrl">
+    <button class="shop-btn shop-btn-pri" onclick="window.print()">🖨️ Imprimir lista</button>
+    <button class="shop-btn" onclick="clearShop()">Desmarcar tudo</button>
+  </div>
+  <div id="shop-list"></div>
+</div>
+
+<!-- ========= DIÁRIO ========= -->
+<div class="tab-c" id="tc-diario">
+  <div class="sec-title">📓 Diário da Ana Kézia</div>
+  <div class="sec-sub">Registre cada conquista. Pequenos detalhes ajudam a nutri a ajustar o plano.</div>
+  <div class="diary-form">
+    <label class="flabel">Data</label>
+    <input class="finput" type="date" id="d-date">
+    <label class="flabel">Refeição</label>
+    <select class="fselect" id="d-meal">
+      <option value="">Selecione</option>
+      <option>Café da manhã</option>
+      <option>Lanche da manhã</option>
+      <option>Almoço</option>
+      <option>Lanche da tarde</option>
+      <option>Jantar</option>
+    </select>
+    <label class="flabel">Alimento ou atividade</label>
+    <input class="finput" type="text" id="d-food" placeholder="ex: feijão mulatinho, brincar com banana">
+    <label class="flabel">O que aconteceu?</label>
+    <div class="pill-group" id="d-happened">
+      <button class="pill" onclick="togglePill(this)">Tolerou perto</button>
+      <button class="pill" onclick="togglePill(this)">Tocou</button>
+      <button class="pill" onclick="togglePill(this)">Cheirou</button>
+      <button class="pill" onclick="togglePill(this)">Lambeu</button>
+      <button class="pill" onclick="togglePill(this)">Mordeu</button>
+      <button class="pill" onclick="togglePill(this)">Mastigou</button>
+      <button class="pill" onclick="togglePill(this)">Engoliu</button>
+      <button class="pill" onclick="togglePill(this)">Recusou</button>
+      <button class="pill" onclick="togglePill(this)">Engasgou</button>
+    </div>
+    <label class="flabel">Observações</label>
+    <textarea class="ftextarea" id="d-obs" placeholder="Como foi? Humor, ambiente, comportamento..."></textarea>
+    <button class="save-btn" onclick="saveDiary()">Salvar registro</button>
+  </div>
+  <div class="sec-title" style="font-size:1rem;margin-bottom:10px;">Registros salvos</div>
+  <div id="diary-entries"></div>
+</div>
+
+<script>
+// ---- TAB NAVIGATION ----
+document.querySelectorAll('.tbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.tbtn').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.tab-c').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('tc-' + b.dataset.tab).classList.add('active');
+  });
+});
+
+// ---- CALENDAR DATA ----
+const DAYS = [
+  { key: 'seg', label: 'Seg' },
+  { key: 'ter', label: 'Ter' },
+  { key: 'qua', label: 'Qua' },
+  { key: 'qui', label: 'Qui' },
+  { key: 'sex', label: 'Sex' },
+  { key: 'sab', label: 'Sáb' },
+  { key: 'dom', label: 'Dom' }
+];
+const CAL = {
+  seg: {
+    M: [
+      { id:'sg-m1', icon:'🦶', nome:'Apoio dos pés conferido', desc:'Caixinha ou banquinho firme antes de sentar para comer' },
+      { id:'sg-m2', icon:'💆', nome:'Massagem nos lábios', desc:'Dedeira ou dedo limpo, movimentos suaves por 1 a 2 min antes do café' },
+      { id:'sg-m3', icon:'☀️', nome:'Café da manhã sentada', desc:'Maçã + pão com queijo. Prato pequeno, sem tela' }
+    ],
+    T: [
+      { id:'sg-t1', icon:'🎨', nome:'Brincadeira tátil', desc:'Explorar farinha, feijão seco ou aveia numa bacia (longe da refeição)' },
+      { id:'sg-t2', icon:'🍌', nome:'Lanche: panqueca de banana', desc:'Com abacaxi e iogurte natural, porção de 2 col de sopa' }
+    ],
+    N: [
+      { id:'sg-n1', icon:'🍽️', nome:'Jantar em família', desc:'Macarrão com molho de tomate. Comer o mesmo alimento na frente dela' },
+      { id:'sg-n2', icon:'🙌', nome:'Autonomia', desc:'Oferecer colher para ela segurar e elogiar qualquer interação com o alimento' }
+    ]
+  },
+  ter: {
+    M: [
+      { id:'tr-m1', icon:'🦶', nome:'Apoio dos pés conferido', desc:'Conferir antes de sentar' },
+      { id:'tr-m2', icon:'💆', nome:'Massagem nos lábios', desc:'Antes do café, movimentos suaves por 1 a 2 minutos' },
+      { id:'tr-m3', icon:'☀️', nome:'Café da manhã', desc:'Pão integral com pasta de ricota e cenoura ralada ou patê de frango' }
+    ],
+    T: [
+      { id:'tr-t1', icon:'💨', nome:'Bolhas de sabão', desc:'Soprar bolhas juntos! Treina a coordenação oral de forma divertida' },
+      { id:'tr-t2', icon:'🍌', nome:'Lanche: panqueca de banana', desc:'Com uva e abacaxi, porção de 2 col de sopa' }
+    ],
+    N: [
+      { id:'tr-n1', icon:'🍽️', nome:'Jantar em família', desc:'Tapioca de frango com vegetais' },
+      { id:'tr-n2', icon:'🎨', nome:'Brincar com a comida', desc:'Montar carinhas no prato com tapioca e queijo antes de comer' }
+    ]
+  },
+  qua: {
+    M: [
+      { id:'qu-m1', icon:'🦶', nome:'Apoio dos pés conferido', desc:'Conferir antes de sentar' },
+      { id:'qu-m2', icon:'💆', nome:'Massagem nos lábios', desc:'Com dedeira, movimentos suaves antes do café' },
+      { id:'qu-m3', icon:'☀️', nome:'Café da manhã', desc:'Panqueca de banana e aveia com pasta de amendoim e leite' }
+    ],
+    T: [
+      { id:'qu-t1', icon:'🧊', nome:'Mordedor gelado', desc:'Colocar no freezer por 10 min. Oferecer antes do lanche como exploração sensorial' },
+      { id:'qu-t2', icon:'🍌', nome:'Lanche: banana com leite em pó', desc:'Com morango ao lado, porção de 2 col de sopa' }
+    ],
+    N: [
+      { id:'qu-n1', icon:'🍽️', nome:'Jantar em família', desc:'Pizza de pão sírio com recheio de frango desfiado bem fino' },
+      { id:'qu-n2', icon:'🥣', nome:'Variar textura', desc:'Oferecer o frango levemente menos batido, observando a reação' }
+    ]
+  },
+  qui: {
+    M: [
+      { id:'qi-m1', icon:'🦶', nome:'Apoio dos pés conferido', desc:'Conferir antes de sentar' },
+      { id:'qi-m2', icon:'☀️', nome:'Café da manhã', desc:'Banana amassada com aveia e canela, mais ovinho mexido ao lado' }
+    ],
+    T: [
+      { id:'qi-t1', icon:'💨', nome:'Apagar velinha', desc:'Com supervisão, velinha pertinho. Soprar e apagar é uma grande conquista!' },
+      { id:'qi-t2', icon:'🍌', nome:'Lanche: banana e biscoito Animado Zoo', desc:'Banana amassada e biscoito para exploração. Porção pequena' }
+    ],
+    N: [
+      { id:'qi-n1', icon:'🍽️', nome:'Jantar em família', desc:'Sanduíche com patê de frango' },
+      { id:'qi-n2', icon:'🙌', nome:'Autonomia', desc:'Deixar ela amassar a banana ou mexer no feijão com a colher' }
+    ]
+  },
+  sex: {
+    M: [
+      { id:'sx-m1', icon:'🦶', nome:'Apoio dos pés conferido', desc:'Conferir antes de sentar' },
+      { id:'sx-m2', icon:'💆', nome:'Massagem nos lábios', desc:'Dedeira, movimentos suaves por 1 a 2 minutos antes do café' },
+      { id:'sx-m3', icon:'☀️', nome:'Café da manhã', desc:'Fruta amassada com iogurte natural e aveia em flocos finos' }
+    ],
+    T: [
+      { id:'sx-t1', icon:'🎨', nome:'Pintura com açaí', desc:'Pintura com açaí em folha de papel. Sem precisar comer, só explorar!' },
+      { id:'sx-t2', icon:'🍌', nome:'Lanche: banana e manga', desc:'Com bolinho de banana e cacau ao lado para exploração' }
+    ],
+    N: [
+      { id:'sx-n1', icon:'🍽️', nome:'Jantar em família', desc:'Batata com tiras de carne grelhada e laranja em gomos' },
+      { id:'sx-n2', icon:'🙌', nome:'Autonomia', desc:'Oferecer colher para ela segurar e explorar durante o jantar' }
+    ]
+  },
+  sab: {
+    M: [
+      { id:'sb-m1', icon:'🦶', nome:'Apoio dos pés conferido', desc:'Conferir antes de sentar' },
+      { id:'sb-m2', icon:'☀️', nome:'Café da manhã', desc:'Maçã cozida com crepioca ao lado' }
+    ],
+    T: [
+      { id:'sb-t1', icon:'🧊', nome:'Mordedor gelado', desc:'Freezer por 10 min. Exploração sensorial antes do lanche' },
+      { id:'sb-t2', icon:'💨', nome:'Bolhas de sabão', desc:'Aproveitar o sábado para brincar mais tempo com as bolhas' },
+      { id:'sb-t3', icon:'🍌', nome:'Lanche: uva e biscoito de arroz', desc:'Com pasta de amendoim e manga ao lado para ver' }
+    ],
+    N: [
+      { id:'sb-n1', icon:'🍽️', nome:'Jantar em família', desc:'Macarrão com picadinho de carne e legumes' },
+      { id:'sb-n2', icon:'🎨', nome:'Brincar: espetinho de frutas', desc:'Montar espetinhos de frutas juntos antes do jantar' }
+    ]
+  },
+  dom: {
+    M: [
+      { id:'dm-m1', icon:'🦶', nome:'Apoio dos pés conferido', desc:'Conferir antes de sentar' },
+      { id:'dm-m2', icon:'☀️', nome:'Café da manhã', desc:'Pão com queijo, maçã e uva passa ao lado' },
+      { id:'dm-m3', icon:'❄️', nome:'Domingo produtivo', desc:'Preparar frango, feijão e legumes para congelar e facilitar a semana toda' }
+    ],
+    T: [
+      { id:'dm-t1', icon:'🍌', nome:'Lanche: uva e banana', desc:'Com leite em pó e pão com requeijão, porção pequena' },
+      { id:'dm-t2', icon:'🥣', nome:'Variar textura', desc:'Experimentar uma versão ligeiramente diferente no lanche, com calma' }
+    ],
+    N: [
+      { id:'dm-n1', icon:'🍽️', nome:'Jantar em família', desc:'Arroz, batata assada, feijão mulatinho e frango acebolado' },
+      { id:'dm-n2', icon:'💆', nome:'Massagem nos lábios', desc:'Antes do jantar, movimentos suaves com a dedeira' }
+    ]
+  }
+};
+
+const PERIOD_LABELS = { M: '🌅 Manhã', T: '🌤️ Tarde', N: '🌙 Noite' };
+let currentDay = 'seg';
+
+function getWeekKey() {
+  const d = new Date();
+  const day = d.getDay();
+  const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+  const mon = new Date(d.setDate(diff));
+  return mon.toISOString().split('T')[0];
+}
+
+function ckKey(id) { return 'cal_' + getWeekKey() + '_' + id; }
+
+function buildDayTabs() {
+  const wrap = document.getElementById('day-tabs');
+  wrap.innerHTML = '';
+  DAYS.forEach(d => {
+    const b = document.createElement('button');
+    b.className = 'daybtn' + (d.key === currentDay ? ' active' : '');
+    b.textContent = d.label;
+    b.onclick = () => { currentDay = d.key; buildDayTabs(); buildDayActivities(); };
+    wrap.appendChild(b);
+  });
+}
+
+function buildDayActivities() {
+  const wrap = document.getElementById('day-activities');
+  wrap.innerHTML = '';
+  const dayData = CAL[currentDay];
+  ['M','T','N'].forEach(p => {
+    const items = dayData[p];
+    if (!items || !items.length) return;
+    const lbl = document.createElement('div');
+    lbl.className = 'period-label';
+    lbl.textContent = PERIOD_LABELS[p];
+    wrap.appendChild(lbl);
+    items.forEach(act => {
+      const done = localStorage.getItem(ckKey(act.id)) === '1';
+      const row = document.createElement('label');
+      row.className = 'act-check' + (done ? ' done' : '');
+      row.innerHTML = `<input type="checkbox" ${done?'checked':''} onchange="toggleCheck('${act.id}',this)"><div class="act-icon">${act.icon}</div><div><div class="act-name">${act.nome}</div><div class="act-desc">${act.desc}</div></div>`;
+      wrap.appendChild(row);
+    });
+  });
+  updateProgress();
+}
+
+function toggleCheck(id, el) {
+  const row = el.closest('.act-check');
+  if (el.checked) { localStorage.setItem(ckKey(id),'1'); row.classList.add('done'); }
+  else { localStorage.removeItem(ckKey(id)); row.classList.remove('done'); }
+  updateProgress();
+}
+
+function updateProgress() {
+  let total = 0, done = 0;
+  Object.values(CAL).forEach(day => {
+    ['M','T','N'].forEach(p => {
+      (day[p]||[]).forEach(act => {
+        total++;
+        if (localStorage.getItem(ckKey(act.id)) === '1') done++;
+      });
+    });
+  });
+  document.getElementById('prog-text').textContent = done + ' / ' + total;
+  document.getElementById('prog-fill').style.width = (total ? Math.round(done/total*100) : 0) + '%';
+}
+
+function resetWeek() {
+  if (!confirm('Apagar todas as marcações desta semana e começar de novo?')) return;
+  Object.values(CAL).forEach(day => {
+    ['M','T','N'].forEach(p => {
+      (day[p]||[]).forEach(act => localStorage.removeItem(ckKey(act.id)));
+    });
+  });
+  buildDayActivities();
+}
+
+buildDayTabs();
+buildDayActivities();
+
+// ---- CARDÁPIO ----
+const MEAL_DAYS = [
+  { key:'seg', label:'Seg' }, { key:'ter', label:'Ter' }, { key:'qua', label:'Qua' },
+  { key:'qui', label:'Qui' }, { key:'sex', label:'Sex' }, { key:'sab', label:'Sáb' },
+  { key:'dom', label:'Dom' }
+];
+const MEALS = {
+  seg: [
+    { name:'Café da manhã', desc:'Maçã amassada ao lado + pão com queijo e orégano', tip:'Porção: 2 col de sopa de cada. Começar pelo alimento favorito.' },
+    { name:'Lanche da manhã', desc:'Panqueca de banana com abacaxi e iogurte natural', tip:'Panquecas podem vir do freezer, descongelar em frigideira.' },
+    { name:'Almoço', desc:'Abobrinha + brócolis cozidos e amassados + frango desfiado fino + arroz e feijão mulatinho', tip:'Feijão e frango podem ser do freezer. Misturar 90% aceito + 10% novo.' },
+    { name:'Lanche da tarde', desc:'Panqueca de maçã com iogurte natural', tip:'' },
+    { name:'Jantar', desc:'Macarrão fino com molho de tomate (molho do freezer)', tip:'Macarrão feito na hora. Molho pode ser do freezer.' }
+  ],
+  ter: [
+    { name:'Café da manhã', desc:'Pão integral com pasta de ricota e cenoura ralada (ou patê de frango) + morango ou uva ao lado', tip:'Oferecer a fruta só para ver. Não precisa comer.' },
+    { name:'Lanche da manhã', desc:'Panqueca de banana com uva e banana amassada', tip:'' },
+    { name:'Almoço', desc:'Brócolis + beterraba cozidos e amassados + arroz + estrogonofe de frango', tip:'Frango pode ser do freezer. Estrogonofe de frango aceito bem.' },
+    { name:'Lanche da tarde', desc:'Pãozinho de leite com geleia de morango caseira + pitaya ao lado + iogurte natural', tip:'Geleia caseira pode ser feita e congelada em pequenas porções.' },
+    { name:'Jantar', desc:'Tapioca pequena com queijo e frango desfiado fino', tip:'A goma fica pronta na geladeira. A tapioca é feita em 5 minutos.' }
+  ],
+  qua: [
+    { name:'Café da manhã', desc:'Panqueca de banana e aveia com pasta de amendoim + leite ou iogurte batido com fruta', tip:'Panquecas do freezer + pasta de amendoim (sem sal, sem açúcar adicionado).' },
+    { name:'Lanche da manhã', desc:'Banana amassada com leite em pó + morango amassado + pão com requeijão', tip:'' },
+    { name:'Almoço', desc:'Ervilha + beterraba + macarrão fino + carne moída com molho de tomate', tip:'Molho e carne podem ser do freezer. Macarrão feito na hora.' },
+    { name:'Lanche da tarde', desc:'Bolinho de cacau (caseiro ou adaptado) + pitaya amassada ao lado', tip:'' },
+    { name:'Jantar', desc:'Pizza de pão sírio com recheio de frango desfiado fino e queijo', tip:'Frango do freezer. Pizza montada rapidamente.' }
+  ],
+  qui: [
+    { name:'Café da manhã', desc:'Banana amassada com aveia em flocos finos e canela + ovinho mexido ao lado', tip:'Ovinho mexido: sempre feito na hora. 5 minutos.' },
+    { name:'Lanche da manhã', desc:'Banana amassada + biscoito Animado Zoo + uva ao lado', tip:'Biscoito Animado Zoo: guardar em pote hermético.' },
+    { name:'Almoço', desc:'Bolinho de legumes + brócolis amassado + feijão + frango desfiado fino + purê de batata', tip:'Bolinhos e frango podem ser do freezer.' },
+    { name:'Lanche da tarde', desc:'Mini hambúrguer caseiro suave + uva', tip:'Hambúrguer pode ser do freezer. Assar no forno ou frigideira.' },
+    { name:'Jantar', desc:'Sanduíche macio com patê de frango desfiado fino e queijo', tip:'' }
+  ],
+  sex: [
+    { name:'Café da manhã', desc:'Fruta amassada (banana ou maçã cozida) + iogurte natural + aveia em flocos finos + canela', tip:'Maçã cozida pode estar na geladeira desde o dia anterior.' },
+    { name:'Lanche da manhã', desc:'Banana amassada + manga em cubinhos moles + bolinho de banana com cacau ao lado', tip:'' },
+    { name:'Almoço', desc:'Cenoura + brócolis amassados + feijão mulatinho + carne + molho de tomate + macarrão', tip:'Feijão, legumes e carne do freezer. Macarrão na hora.' },
+    { name:'Lanche da tarde', desc:'Milho cozido e amassado + mini almôndegas moles + melancia em cubos ao lado', tip:'' },
+    { name:'Jantar', desc:'Batata cozida amassada + tiras de carne grelhada fina + laranja em gomos moles', tip:'' }
+  ],
+  sab: [
+    { name:'Café da manhã', desc:'Maçã cozida e amassada + crepioca de prestígio ao lado', tip:'Crepioca: ovo mexido com tapioca. Feita em 5 minutos.' },
+    { name:'Lanche da manhã', desc:'Uva sem casca amassada + biscoito de arroz infantil + pasta de amendoim + manga amassada', tip:'' },
+    { name:'Almoço', desc:'Brócolis amassado + bolinho de legumes + frango desfiado fino + feijão mulatinho + arroz', tip:'Tudo do freezer, montagem rápida.' },
+    { name:'Lanche da tarde', desc:'Bolo de banana (caseiro, sem açúcar ou pouco) + suco de uva natural ao lado', tip:'Bolo pode ser congelado em fatias.' },
+    { name:'Jantar', desc:'Macarrão com picadinho de carne e legumes + couve bem picada com azeite', tip:'Carne e molho do freezer.' }
+  ],
+  dom: [
+    { name:'Café da manhã', desc:'Pão macio com queijo + maçã amassada ao lado + uva passa para explorar', tip:'Dia de preparo semanal. Ver aba Freezer para o Domingo Produtivo!' },
+    { name:'Lanche da manhã', desc:'Uva sem casca + banana amassada com leite em pó + pão com requeijão', tip:'' },
+    { name:'Almoço', desc:'Batata doce rústica cozida + lentilha amassada + hambúrguer caseiro suave + abobrinha + espinafre refogado', tip:'Hambúrguer do freezer.' },
+    { name:'Lanche da tarde', desc:'Espetinho de frutas macias (banana, manga, melão)', tip:'Montar juntos! Atividade de autonomia e motor fino.' },
+    { name:'Jantar', desc:'Arroz + batata assada amassada + feijão mulatinho + frango acebolado desfiado fino', tip:'Tudo do freezer. Jantar pronto em 10 min.' }
+  ]
+};
+
+let currentMealDay = 'seg';
+
+function buildMealTabs() {
+  const wrap = document.getElementById('meal-tabs');
+  wrap.innerHTML = '';
+  MEAL_DAYS.forEach(d => {
+    const b = document.createElement('button');
+    b.className = 'mdbtn' + (d.key === currentMealDay ? ' active' : '');
+    b.textContent = d.label;
+    b.onclick = () => { currentMealDay = d.key; buildMealTabs(); buildMealContent(); };
+    wrap.appendChild(b);
+  });
+}
+
+function buildMealContent() {
+  const wrap = document.getElementById('meal-content');
+  wrap.innerHTML = '';
+  (MEALS[currentMealDay] || []).forEach(m => {
+    const div = document.createElement('div');
+    div.className = 'meal-slot';
+    div.innerHTML = `<div class="meal-slot-name">${m.name}</div><div class="meal-slot-desc">${m.desc}</div>${m.tip ? '<div class="meal-tip">💡 ' + m.tip + '</div>' : ''}`;
+    wrap.appendChild(div);
+  });
+}
+
+buildMealTabs();
+buildMealContent();
+
+// ---- FREEZER ----
+const FZ_CATS = [
+  { key:'domingo', label:'🗓️ Domingo Produtivo' },
+  { key:'feijao', label:'🫘 Feijão' },
+  { key:'frango', label:'🍗 Frango' },
+  { key:'legumes', label:'🥦 Legumes' },
+  { key:'banana', label:'🍌 Banana' },
+  { key:'molho', label:'🍅 Molho' },
+  { key:'panqueca', label:'🥞 Panqueca' },
+  { key:'outros', label:'🍈 Outros' },
+  { key:'naocongela', label:'❌ Não congela' }
+];
+
+const FZ_CONTENT = {
+  domingo: `
+    <div class="domingo-card">
+      <div class="sec-title" style="font-size:1.05rem;margin-bottom:4px;">Domingo Produtivo em 1h30</div>
+      <div class="sec-sub" style="margin-bottom:14px;">Dedique 1h30 no domingo e a semana toda fica resolvida. Fazer tudo no dia é cansativo. Com o freezer organizado, o prato da Ana Kézia fica pronto em menos de 10 minutos qualquer dia.</div>
+      <div class="dom-step">
+        <div class="dom-time">0 a 15 min</div>
+        <div class="dom-txt"><strong>Preparar e lavar tudo.</strong> Separar: filé de frango, feijão cozido (ou cru para panela de pressão), cenoura, abobrinha, brócolis. Lavar, descascar, picar.</div>
+      </div>
+      <div class="dom-step">
+        <div class="dom-time">15 a 30 min</div>
+        <div class="dom-txt"><strong>Frango na panela.</strong> Cozinhar o filé no vapor ou em caldo sem tempero forte. Enquanto o frango cozinha, iniciar os legumes.</div>
+      </div>
+      <div class="dom-step">
+        <div class="dom-time">15 a 35 min</div>
+        <div class="dom-txt"><strong>Legumes no vapor</strong> (em paralelo com o frango). Cenoura, abobrinha e brócolis separados por tipo. Cozinhar no vapor preserva mais nutrientes que fervura.</div>
+      </div>
+      <div class="dom-step">
+        <div class="dom-time">35 a 50 min</div>
+        <div class="dom-txt"><strong>Processar e porcionar legumes.</strong> Amassar com garfo ou processar cada legume separado. Porcionar em forminhas de gelo (cada quadrinho = 2 col de sopa). Levar ao freezer.</div>
+      </div>
+      <div class="dom-step">
+        <div class="dom-time">50 a 65 min</div>
+        <div class="dom-txt"><strong>Desfiar e porcionar frango.</strong> Desfiar MUITO FINO (especial para a Ana Kézia). Porcionar em 50 g para tapioca (1 col de sopa) e 80 g para feijão (1 col de sopa cheia). Etiquetar e congelar.</div>
+      </div>
+      <div class="dom-step">
+        <div class="dom-time">65 a 80 min</div>
+        <div class="dom-txt"><strong>Porcionar feijão.</strong> Feijão cozido em porções de 100 ml a 120 ml cada (2 a 3 col de sopa, a porção da Ana). Potes ou saquinhos zip-lock pequenos. Etiquetar com a data.</div>
+      </div>
+      <div class="dom-step">
+        <div class="dom-time">80 a 95 min</div>
+        <div class="dom-txt"><strong>Panquecas de banana</strong> (opcional, quando tiver banana madura). Fazer lote de 10 a 12 unidades. Deixar esfriar. Colocar papel manteiga entre cada uma. Saquinho zip e freezer.</div>
+      </div>
+      <div style="background:var(--gl);border-radius:var(--rads);padding:12px;margin-top:12px;font-size:.85rem;color:#065F46;font-weight:700;line-height:1.5;">✅ Resultado: frango, feijão e legumes prontos para a semana toda. Qualquer refeição da Ana fica pronta em 5 a 10 minutos. Nada de cozinhar do zero todo dia.</div>
+    </div>`,
+  feijao: `
+    <div class="fz-card">
+      <div class="fz-hdr"><div class="fz-emoji">🫘</div><div class="fz-name">Feijão mulatinho cozido</div></div>
+      <div class="fz-status fz-ok">✅ Congela muito bem</div>
+      <div class="fz-grid">
+        <div class="fz-lbl">Como preparar</div><div class="fz-val">Cozinhar na panela de pressão (sem tempero forte, ou com alho e cebola bem suave). Deixar esfriar completamente antes de porcionar.</div>
+        <div class="fz-lbl">Porção ideal</div><div class="fz-val">100 a 120 ml por porção (2 a 3 colheres de sopa), exatamente a porção da Ana Kézia.</div>
+        <div class="fz-lbl">Como armazenar</div><div class="fz-val">Potes de vidro pequenos com tampa ou saquinhos zip-lock. Etiquetar com o nome e a data.</div>
+        <div class="fz-lbl">Validade</div><div class="fz-val">Freezer: até 3 meses. Geladeira (já cozido): até 4 dias.</div>
+        <div class="fz-lbl">Como descongelar</div><div class="fz-val">Na geladeira na noite anterior (melhor), ou banho-maria por 5 minutos, ou micro-ondas em potência média por 1 a 2 minutos.</div>
+        <div class="fz-lbl">Nutrientes</div><div class="fz-val">Ferro, zinco e proteína vegetal são totalmente preservados no congelamento.</div>
+      </div>
+      <div class="fz-tip">Prepare uma panela grande uma vez por semana. Congele em porções individuais. Feijão sempre pronto para o almoço ou jantar da Ana.</div>
+    </div>`,
+  frango: `
+    <div class="fz-card">
+      <div class="fz-hdr"><div class="fz-emoji">🍗</div><div class="fz-name">Frango desfiado muito fino</div></div>
+      <div class="fz-status fz-ok">✅ Congela muito bem</div>
+      <div class="fz-grid">
+        <div class="fz-lbl">Como preparar</div><div class="fz-val">Cozinhar filé de frango no vapor ou em caldo suave. Desfiar MUITO FINO (especial para a Ana: a fibra precisa ser bem pequena). Deixar esfriar completamente.</div>
+        <div class="fz-lbl">Porção ideal</div><div class="fz-val">50 g para tapioca (1 col de sopa rasa) e 80 g para misturar com feijão ou purê (1 col de sopa cheia).</div>
+        <div class="fz-lbl">Como armazenar</div><div class="fz-val">Saquinhos zip-lock pequenos ou potes de vidro. Etiquetar com o tipo de porção e a data.</div>
+        <div class="fz-lbl">Validade</div><div class="fz-val">Freezer: até 3 meses. Geladeira (já cozido): até 3 dias.</div>
+        <div class="fz-lbl">Como descongelar</div><div class="fz-val">Geladeira na noite anterior, ou banho-maria rápido, ou micro-ondas 1 minuto. Não recongelar depois de descongelado.</div>
+        <div class="fz-lbl">Nutrientes</div><div class="fz-val">Proteínas e minerais (zinco, fósforo) são totalmente preservados no congelamento.</div>
+      </div>
+      <div class="fz-tip">Separe as porções por uso antes de congelar. Assim você pega só o que precisa sem descongelar tudo de uma vez.</div>
+    </div>`,
+  legumes: `
+    <div class="fz-card">
+      <div class="fz-hdr"><div class="fz-emoji">🥦</div><div class="fz-name">Purê e legumes cozidos</div></div>
+      <div class="fz-status fz-ok">✅ Congela muito bem</div>
+      <div class="fz-grid">
+        <div class="fz-lbl">Como preparar</div><div class="fz-val">Cozinhar no vapor (preserva mais nutrientes do que fervura). Processar ou amassar separado por tipo (cenoura, abobrinha, brócolis, beterraba). Não misturar antes de congelar.</div>
+        <div class="fz-lbl">Porção ideal</div><div class="fz-val">Forminhas de gelo de silicone são perfeitas: cada quadrinho = 2 colheres de sopa. Depois de congelado, transferir para saquinho zip.</div>
+        <div class="fz-lbl">Validade</div><div class="fz-val">Freezer: até 3 meses. Geladeira (purê pronto): até 3 dias.</div>
+        <div class="fz-lbl">Como descongelar</div><div class="fz-val">Micro-ondas em potência média por 1 minuto, ou banho-maria rápido. Misturar bem antes de oferecer.</div>
+        <div class="fz-lbl">Nutrientes</div><div class="fz-val">Vitamina A (cenoura) e C (brócolis) se reduzem levemente, mas fibras, minerais e betacaroteno são muito bem preservados.</div>
+      </div>
+      <div class="fz-tip">Congele cada legume separado. Assim você mistura na hora conforme a refeição do dia, sem precisar descongelar porções desnecessárias.</div>
+    </div>
+    <div class="fz-card">
+      <div class="fz-hdr"><div class="fz-emoji">🥕</div><div class="fz-name">Bolinhos de legumes (assados)</div></div>
+      <div class="fz-status fz-ok">✅ Congela muito bem</div>
+      <div class="fz-grid">
+        <div class="fz-lbl">Como preparar</div><div class="fz-val">Assar ou cozinhar no vapor os bolinhos. Deixar esfriar completamente sobre grade ou papel toalha.</div>
+        <div class="fz-lbl">Como armazenar</div><div class="fz-val">Congelar em camada única numa assadeira primeiro (30 min). Depois transferir para saquinho zip-lock. Assim não grudam entre si.</div>
+        <div class="fz-lbl">Validade</div><div class="fz-val">Freezer: até 2 meses.</div>
+        <div class="fz-lbl">Como descongelar</div><div class="fz-val">Forno a 180 graus por 10 minutos, ou frigideira antiaderente sem óleo por 4 a 5 minutos.</div>
+      </div>
+      <div class="fz-tip">Faça lote de 20 a 30 bolinhos de uma vez. São o acompanhamento mais prático para o almoço da Ana.</div>
+    </div>`,
+  banana: `
+    <div class="fz-card">
+      <div class="fz-hdr"><div class="fz-emoji">🍌</div><div class="fz-name">Banana para vitamina e panqueca</div></div>
+      <div class="fz-status fz-ok">✅ Congela bem (para processados)</div>
+      <div class="fz-grid">
+        <div class="fz-lbl">Como preparar</div><div class="fz-val">Descascar bananas maduras (quanto mais madura, mais doce e mais fácil de usar). Inteiras ou em rodelas. Colocar em saquinho zip e congelar.</div>
+        <div class="fz-lbl">Validade</div><div class="fz-val">Freezer: até 3 meses.</div>
+        <div class="fz-lbl">Uso</div><div class="fz-val">Vitamina, mingau, panqueca de banana, misturar com açaí. Depois de congelada fica mole e escura: ótima para processar, não para oferecer ao natural.</div>
+        <div class="fz-lbl">Para oferecer fresca</div><div class="fz-val">Comprar e manter em temperatura ambiente (amadurece melhor fora da geladeira) ou na geladeira quando bem madura. Aguenta 3 a 5 dias.</div>
+      </div>
+      <div class="fz-tip">Quando a banana estiver muito madura e você não for usar na hora, congele! Evita desperdício e garante insumo para panquecas e vitaminas.</div>
+    </div>`,
+  molho: `
+    <div class="fz-card">
+      <div class="fz-hdr"><div class="fz-emoji">🍅</div><div class="fz-name">Molho de tomate caseiro</div></div>
+      <div class="fz-status fz-ok">✅ Congela muito bem</div>
+      <div class="fz-grid">
+        <div class="fz-lbl">Como preparar</div><div class="fz-val">Cozinhar o molho e deixar esfriar completamente antes de porcionar.</div>
+        <div class="fz-lbl">Porção ideal</div><div class="fz-val">Potes pequenos de 2 a 3 colheres de sopa (porção do prato da Ana) ou de 100 ml para o uso adulto junto da refeição.</div>
+        <div class="fz-lbl">Validade</div><div class="fz-val">Freezer: até 3 meses.</div>
+        <div class="fz-lbl">Como descongelar</div><div class="fz-val">Geladeira na noite anterior, ou banho-maria, ou micro-ondas 1 minuto.</div>
+      </div>
+      <div class="fz-tip">Nunca congele o macarrão já cozido com molho. O macarrão fica pastoso. Congele apenas o molho e cozinhe a massa na hora (8 a 10 minutos).</div>
+    </div>`,
+  panqueca: `
+    <div class="fz-card">
+      <div class="fz-hdr"><div class="fz-emoji">🥞</div><div class="fz-name">Panqueca de banana e aveia</div></div>
+      <div class="fz-status fz-ok">✅ Congela bem</div>
+      <div class="fz-grid">
+        <div class="fz-lbl">Como preparar</div><div class="fz-val">Fazer lote de 10 a 12 panquecas. Deixar esfriar completamente sobre grade.</div>
+        <div class="fz-lbl">Como armazenar</div><div class="fz-val">Colocar papel manteiga entre cada panqueca (não grudam). Empilhar em saquinho zip-lock. Freezer.</div>
+        <div class="fz-lbl">Validade</div><div class="fz-val">Freezer: até 2 meses. Geladeira (sem congelar): 3 a 4 dias.</div>
+        <div class="fz-lbl">Como descongelar</div><div class="fz-val">Frigideira antiaderente sem óleo por 2 a 3 minutos em fogo baixo. Ou micro-ondas por 30 segundos. Pronto!</div>
+      </div>
+      <div class="fz-tip">Com panquecas no freezer, o café da manhã da Ana fica pronto em menos de 3 minutos. Vale muito fazer um lote grande.</div>
+    </div>`,
+  outros: `
+    <div class="fz-card">
+      <div class="fz-hdr"><div class="fz-emoji">🍈</div><div class="fz-name">Melão</div></div>
+      <div class="fz-status fz-warn">⚠️ Com atenção</div>
+      <div class="fz-grid">
+        <div class="fz-lbl">Para oferecer à Ana</div><div class="fz-val">NÃO congelar o melão que vai ser oferecido direto. Congelado perde a textura firme, fica aguado e mole, o que é o oposto do que a Ana aceita bem.</div>
+        <div class="fz-lbl">Para vitamina ou batido</div><div class="fz-val">Pode congelar em cubinhos dentro de saquinho zip. Usar direto no liquidificador.</div>
+        <div class="fz-lbl">Fresco na geladeira</div><div class="fz-val">Melão já cortado: até 3 a 4 dias bem tampado na geladeira. Comprar porções menores 2 vezes por semana é mais prático.</div>
+      </div>
+      <div class="fz-tip">O melão fresco é o alimento âncora mais aceito pela Ana. Manter sempre fresco na geladeira, já cortado, facilita a oferta em qualquer momento.</div>
+    </div>
+    <div class="fz-card">
+      <div class="fz-hdr"><div class="fz-emoji">🫙</div><div class="fz-name">Polpa de açaí</div></div>
+      <div class="fz-status fz-ok">✅ Já vem congelada</div>
+      <div class="fz-grid">
+        <div class="fz-lbl">Como usar</div><div class="fz-val">Manter no freezer até o uso. Bater com banana congelada ou fresca direto no liquidificador.</div>
+        <div class="fz-lbl">Após abrir</div><div class="fz-val">Consumir tudo na hora ou porcionar em forminhas de gelo e recongelar uma única vez.</div>
+        <div class="fz-lbl">Porção para a Ana</div><div class="fz-val">2 a 3 colheres de sopa de açaí batido com banana.</div>
+      </div>
+      <div class="fz-tip">Não adoçar o açaí. O paladar doce natural já é o suficiente para a aceitação da Ana, sem reforçar preferência excessiva por doce.</div>
+    </div>
+    <div class="fz-card">
+      <div class="fz-hdr"><div class="fz-emoji">🧀</div><div class="fz-name">Queijo (coalho ou minas)</div></div>
+      <div class="fz-status fz-ok">✅ Congela bem</div>
+      <div class="fz-grid">
+        <div class="fz-lbl">Como preparar</div><div class="fz-val">Fatiar ou ralar antes de congelar. Muito mais prático do que congelar o bloco inteiro.</div>
+        <div class="fz-lbl">Como armazenar</div><div class="fz-val">Papel manteiga entre as fatias para não grudarem. Saquinho zip-lock. Freezer.</div>
+        <div class="fz-lbl">Validade</div><div class="fz-val">Freezer: até 3 meses. Geladeira: conforme embalagem (em geral 7 a 14 dias).</div>
+        <div class="fz-lbl">Como descongelar</div><div class="fz-val">Geladeira na noite anterior. Não descongelar em temperatura ambiente.</div>
+      </div>
+    </div>
+    <div class="fz-card">
+      <div class="fz-hdr"><div class="fz-emoji">🍔</div><div class="fz-name">Hambúrguer caseiro</div></div>
+      <div class="fz-status fz-ok">✅ Congela muito bem</div>
+      <div class="fz-grid">
+        <div class="fz-lbl">Cru ou cozido</div><div class="fz-val">Ambos funcionam. Cru: moldar, papel manteiga entre eles, congelar. Cozido: deixar esfriar, congelar em saquinho zip.</div>
+        <div class="fz-lbl">Validade</div><div class="fz-val">Cru: até 3 meses. Cozido: até 2 meses.</div>
+        <div class="fz-lbl">Como descongelar</div><div class="fz-val">Geladeira na noite anterior. Cozido pode ir direto ao micro-ondas por 1 minuto.</div>
+      </div>
+    </div>
+    <div class="fz-card">
+      <div class="fz-hdr"><div class="fz-emoji">🌾</div><div class="fz-name">Goma de tapioca</div></div>
+      <div class="fz-status fz-ok">✅ Não precisa congelar</div>
+      <div class="fz-grid">
+        <div class="fz-lbl">Armazenamento</div><div class="fz-val">Pote bem fechado em temperatura ambiente. Validade: 6 meses ou conforme embalagem.</div>
+        <div class="fz-lbl">Tapioca pronta</div><div class="fz-val">A tapioca PRONTA não congela bem (fica borrachuda e sem textura). Mas a goma fica pronta e a tapioca é feita em menos de 5 minutos na frigideira.</div>
+      </div>
+      <div class="fz-tip">Mantenha a goma em pote fechado e o queijo e o frango no freezer. A tapioca da Ana fica pronta em 5 minutos sem precisar de preparo antecipado.</div>
+    </div>`,
+  naocongela: `
+    <div class="fz-card">
+      <div class="fz-hdr"><div class="fz-emoji">🍪</div><div class="fz-name">Biscoitos (Animado Zoo, cream cracker, maizena)</div></div>
+      <div class="fz-status fz-no">❌ Não congelar</div>
+      <div class="info-box" style="margin-bottom:10px;">O congelamento cria umidade que amolece e arruína completamente a textura dos biscoitos.</div>
+      <div class="fz-grid">
+        <div class="fz-lbl">Armazenamento correto</div><div class="fz-val">Pote hermético com tampa bem vedada. Longe de umidade e do fogão. Sachê de sílica gel dentro do pote mantém o biscoito crocante por mais tempo.</div>
+        <div class="fz-lbl">Validade</div><div class="fz-val">Conforme embalagem (em geral 3 a 6 meses). Depois de aberto: até 2 semanas no pote hermético.</div>
+      </div>
+      <div class="fz-tip">Se o biscoito amolecer, coloque no forno desligado por 5 minutos depois de apagar. O calor residual remove a umidade e ele volta a ficar crocante.</div>
+    </div>
+    <div class="fz-card">
+      <div class="fz-hdr"><div class="fz-emoji">🥚</div><div class="fz-name">Ovos mexidos</div></div>
+      <div class="fz-status fz-no">❌ Não congelar</div>
+      <div class="fz-grid">
+        <div class="fz-lbl">Por quê</div><div class="fz-val">Ovo cozido inteiro fica borrachudo e com textura estranha após o congelamento. Nunca congelar ovo inteiro com casca (risco de explosão).</div>
+        <div class="fz-lbl">Alternativa</div><div class="fz-val">O ovinho mexido da Ana leva 5 minutos para fazer. Vale sempre fazer na hora, fresquinho.</div>
+      </div>
+    </div>
+    <div class="fz-card">
+      <div class="fz-hdr"><div class="fz-emoji">🍝</div><div class="fz-name">Macarrão cozido</div></div>
+      <div class="fz-status fz-no">❌ Não congelar (cozido)</div>
+      <div class="fz-grid">
+        <div class="fz-lbl">Por quê</div><div class="fz-val">O macarrão cozido perde toda a textura após o congelamento: fica pastoso e desmanchando, o que não ajuda a Ana a aceitar.</div>
+        <div class="fz-lbl">Solução</div><div class="fz-val">Congelar apenas o molho. Cozinhar a massa na hora (8 a 10 minutos). Com o molho pronto, o macarrão da Ana fica no ponto em menos de 15 minutos.</div>
+      </div>
+    </div>
+    <div class="fz-card">
+      <div class="fz-hdr"><div class="fz-emoji">🍙</div><div class="fz-name">Arroz cozido</div></div>
+      <div class="fz-status fz-warn">⚠️ Não ideal</div>
+      <div class="fz-grid">
+        <div class="fz-lbl">Por quê</div><div class="fz-val">Pode congelar, mas o arroz perde parte da textura (fica um pouco pastoso depois de descongelado), o que pode não ajudar a progressão de textura da Ana.</div>
+        <div class="fz-lbl">Melhor alternativa</div><div class="fz-val">Cozinhar arroz a cada 2 a 3 dias e manter na geladeira (dura até 4 dias). Muito mais prático para a Ana.</div>
+      </div>
+    </div>`
+};
+
+let currentFzCat = 'domingo';
+
+function buildFzTabs() {
+  const wrap = document.getElementById('fz-tabs');
+  wrap.innerHTML = '';
+  FZ_CATS.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'fztbtn' + (c.key === currentFzCat ? ' active' : '');
+    b.textContent = c.label;
+    b.onclick = () => { currentFzCat = c.key; buildFzTabs(); buildFzContent(); };
+    wrap.appendChild(b);
+  });
+}
+
+function buildFzContent() {
+  document.getElementById('fz-content').innerHTML = FZ_CONTENT[currentFzCat] || '';
+}
+
+buildFzTabs();
+buildFzContent();
+
+// ---- SHOPPING LIST ----
+const SHOP_DATA = [
+  { cat:'🍎 Frutas', items: [
+    { name:'Melão', note:'Comprar pequeno, 2x por semana' },
+    { name:'Banana (madura para amassar)', note:'Congelar quando sobrar' },
+    { name:'Manga madura', note:'' },
+    { name:'Maçã', note:'' },
+    { name:'Pera', note:'' },
+    { name:'Mamão maduro', note:'' },
+    { name:'Melancia', note:'' },
+    { name:'Morango', note:'' },
+    { name:'Abacaxi', note:'' },
+    { name:'Uva sem caroço', note:'Remover casca para a Ana' },
+    { name:'Pitaya', note:'Opcional' }
+  ]},
+  { cat:'🍗 Proteínas', items: [
+    { name:'Filé de frango (peito)', note:'500 g por semana' },
+    { name:'Carne moída (acém ou patinho)', note:'300 g' },
+    { name:'Ovos', note:'1 dúzia' },
+    { name:'Feijão mulatinho (seco)', note:'500 g rende muito' },
+    { name:'Feijão carioca', note:'Alternativa ao mulatinho' },
+    { name:'Lentilha', note:'Opcional' }
+  ]},
+  { cat:'🥛 Laticínios', items: [
+    { name:'Leite Ninho integral', note:'Conforme uso' },
+    { name:'Fórmula Nanlac fase 1', note:'Conforme prescrição' },
+    { name:'Iogurte natural integral', note:'2 a 3 potes por semana' },
+    { name:'Queijo coalho ou minas padrão', note:'Fatiar e congelar' },
+    { name:'Requeijão cremoso', note:'' },
+    { name:'Pasta de ricota', note:'Fazer em casa ou comprar' },
+    { name:'Manteiga sem sal', note:'Para panquecas' }
+  ]},
+  { cat:'🌾 Cereais e farinhas', items: [
+    { name:'Goma de tapioca', note:'Pote fechado, dura 6 meses' },
+    { name:'Aveia em flocos finos', note:'' },
+    { name:'Macarrão (massa fina)', note:'Cozinhar sempre na hora' },
+    { name:'Arroz branco', note:'' },
+    { name:'Farinha de arroz', note:'Para biscoito caseiro (opcional)' }
+  ]},
+  { cat:'🍪 Biscoitos aceitos', items: [
+    { name:'Biscoito Animado Zoo', note:'Guardar em pote hermético' },
+    { name:'Cream cracker', note:'Guardar em pote hermético' },
+    { name:'Biscoito maizena sem glúten', note:'Guardar em pote hermético' },
+    { name:'Biscoito de arroz infantil', note:'Guardar em pote hermético' }
+  ]},
+  { cat:'🥦 Legumes e verduras', items: [
+    { name:'Cenoura', note:'' },
+    { name:'Abobrinha', note:'' },
+    { name:'Brócolis', note:'' },
+    { name:'Beterraba', note:'' },
+    { name:'Batata doce', note:'' },
+    { name:'Batata inglesa', note:'' },
+    { name:'Ervilha congelada', note:'Já vem pronta' },
+    { name:'Tomate (para molho)', note:'Ou extrato de tomate' }
+  ]},
+  { cat:'🧂 Temperos e extras', items: [
+    { name:'Azeite de oliva', note:'Tempero principal' },
+    { name:'Polpa de açaí congelada', note:'Sempre no freezer' },
+    { name:'Cacau em pó (sem açúcar)', note:'' },
+    { name:'Amido de milho (maisena)', note:'Para espessar líquidos conforme a fono' },
+    { name:'Pasta de amendoim', note:'Sem sal e sem açúcar adicionado' },
+    { name:'Geleia de morango', note:'Pouco açúcar, sem conservantes' }
+  ]},
+  { cat:'🧰 Atividades terapêuticas', items: [
+    { name:'Dedeira de silicone (massagem oral)', note:'Farmácia ou loja de bebês' },
+    { name:'Mordedor de silicone (texturas variadas)', note:'Colocar no freezer para usar gelado' },
+    { name:'Colher pequena e rasa (de bebê)', note:'Para oferecer os alimentos' },
+    { name:'Prato pequeno (18 a 20 cm)', note:'Porções pequenas não assustam' },
+    { name:'Canudinho de diâmetro maior', note:'Conforme orientação da fono' },
+    { name:'Banquinho ou caixinha firme', note:'Apoio dos pés na mesa, fundamental' },
+    { name:'Sabão para bolhas', note:'Atividade de sopro' }
+  ]},
+  { cat:'🗂️ Organização e freezer', items: [
+    { name:'Saquinhos zip-lock (tamanhos P e M)', note:'Para porcionar e congelar' },
+    { name:'Potes de vidro pequenos com tampa', note:'Porções individuais' },
+    { name:'Forminhas de gelo (silicone reutilizável)', note:'Ideais para legumes e feijão' },
+    { name:'Fita crepe + caneta permanente', note:'Para etiquetar com data e nome' },
+    { name:'Papel manteiga', note:'Separar panquecas e hambúrgueres' }
+  ]}
+];
+
+function buildShopList() {
+  const wrap = document.getElementById('shop-list');
+  wrap.innerHTML = '';
+  SHOP_DATA.forEach((cat, ci) => {
+    const h = document.createElement('div');
+    h.className = 'shop-cat';
+    h.textContent = cat.cat;
+    wrap.appendChild(h);
+    cat.items.forEach((item, ii) => {
+      const key = 'shop_' + ci + '_' + ii;
+      const got = localStorage.getItem(key) === '1';
+      const row = document.createElement('label');
+      row.className = 'shop-item' + (got ? ' got' : '');
+      row.innerHTML = `<input type="checkbox" ${got?'checked':''} onchange="toggleShop('${key}',this)"><span class="shop-item-name">${item.name}</span>${item.note ? '<span class="shop-item-note">' + item.note + '</span>' : ''}`;
+      wrap.appendChild(row);
+    });
+  });
+}
+
+function toggleShop(key, el) {
+  const row = el.closest('.shop-item');
+  if (el.checked) { localStorage.setItem(key,'1'); row.classList.add('got'); }
+  else { localStorage.removeItem(key); row.classList.remove('got'); }
+}
+
+function clearShop() {
+  if (!confirm('Desmarcar todos os itens da lista?')) return;
+  SHOP_DATA.forEach((cat, ci) => {
+    cat.items.forEach((_, ii) => localStorage.removeItem('shop_' + ci + '_' + ii));
+  });
+  buildShopList();
+}
+
+buildShopList();
+
+// ---- DIARY ----
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('d-date').value = today;
+
+function togglePill(btn) {
+  btn.classList.toggle('sel');
+}
+
+function saveDiary() {
+  const date = document.getElementById('d-date').value;
+  const meal = document.getElementById('d-meal').value;
+  const food = document.getElementById('d-food').value.trim();
+  if (!date || !meal || !food) { alert('Preencha data, refeição e alimento ou atividade.'); return; }
+  const happened = [...document.querySelectorAll('#d-happened .pill.sel')].map(p => p.textContent);
+  const obs = document.getElementById('d-obs').value.trim();
+  const entry = { id: Date.now(), date, meal, food, happened, obs };
+  const entries = JSON.parse(localStorage.getItem('diary_entries') || '[]');
+  entries.unshift(entry);
+  localStorage.setItem('diary_entries', JSON.stringify(entries));
+  document.getElementById('d-food').value = '';
+  document.getElementById('d-obs').value = '';
+  document.getElementById('d-meal').value = '';
+  document.querySelectorAll('#d-happened .pill').forEach(p => p.classList.remove('sel'));
+  document.getElementById('d-date').value = today;
+  buildDiaryEntries();
+}
+
+function deleteDiary(id) {
+  if (!confirm('Apagar este registro?')) return;
+  const entries = JSON.parse(localStorage.getItem('diary_entries') || '[]').filter(e => e.id !== id);
+  localStorage.setItem('diary_entries', JSON.stringify(entries));
+  buildDiaryEntries();
+}
+
+const HAP_COLORS = {
+  'Tolerou perto':'bvl', 'Tocou':'byw', 'Cheirou':'byw', 'Lambeu':'bor',
+  'Mordeu':'bor', 'Mastigou':'bgn', 'Engoliu':'bgn', 'Recusou':'brd', 'Engasgou':'brd'
+};
+
+function buildDiaryEntries() {
+  const wrap = document.getElementById('diary-entries');
+  const entries = JSON.parse(localStorage.getItem('diary_entries') || '[]');
+  if (!entries.length) {
+    wrap.innerHTML = '<div class="empty-diary"><div class="emoji">📓</div><div>Nenhum registro ainda.<br>Adicione o primeiro registro acima!</div></div>';
+    return;
+  }
+  wrap.innerHTML = '';
+  entries.forEach(e => {
+    const div = document.createElement('div');
+    div.className = 'diary-entry';
+    const badges = (e.happened || []).map(h => `<span class="badge ${HAP_COLORS[h]||'bvl'}" style="font-size:.72rem;">${h}</span>`).join('');
+    div.innerHTML = `
+      <div class="de-header"><span class="de-date">${e.date}</span><span class="de-meal">${e.meal}</span></div>
+      <div class="de-food">${e.food}</div>
+      ${badges ? '<div class="de-happened">' + badges + '</div>' : ''}
+      ${e.obs ? '<div class="de-obs">' + e.obs + '</div>' : ''}
+      <button class="de-del" onclick="deleteDiary(${e.id})" title="Apagar">🗑️</button>`;
+    wrap.appendChild(div);
+  });
+}
+
+buildDiaryEntries();
+</script>
+</body>
+</html>
